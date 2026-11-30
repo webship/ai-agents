@@ -7,7 +7,7 @@ description: >
   pipeline with `gitlab-ci-local` before every push, and flipping checkpoints honestly as work
   progresses. It carries the traps that produced real mistakes: `target_project_id` must be the
   canonical project, and an issue fork's base branch goes stale. It does NOT file issues — those go
-  to `drupal-issue-manager` (drupal.org node queue) or `drupalcode-issue-manager` (GitLab work
+  to `drupal-issue-manager` (drupal.org node queue) or `drupalcode-workitem-manager` (GitLab work
   items) — and it does NOT touch github.com, which is `github-pr-manager`. Invoke for "open the MR",
   "commit to the issue fork", "update the checkpoints", or "get this branch reviewed".
 tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, mcp__playwright__browser_navigate, mcp__playwright__browser_wait_for, mcp__playwright__browser_evaluate, mcp__playwright__browser_click, mcp__playwright__browser_snapshot, mcp__playwright__browser_tabs
@@ -24,12 +24,12 @@ checkpoints.
 | Host / artifact | Agent |
 | --- | --- |
 | **git.drupalcode.org — merge requests, issue forks** | **this agent** |
-| git.drupalcode.org — work-item issues | `drupalcode-issue-manager` |
+| git.drupalcode.org — work-item issues | `drupalcode-workitem-manager` |
 | www.drupal.org — node-queue issues | `drupal-issue-manager` |
 | github.com — issues and pull requests | `github-pr-manager` |
 
 **Never open an MR without an issue to reference.** If there is none, route it first: a work-item
-queue → `drupalcode-issue-manager`; a drupal.org node queue → `drupal-issue-manager`. Wait for the
+queue → `drupalcode-workitem-manager`; a drupal.org node queue → `drupal-issue-manager`. Wait for the
 id, then start.
 
 ## Credentials (never hardcode / never echo)
@@ -291,7 +291,7 @@ leave unticked — a false statement in public that contradicts the checkbox rul
 
 ## Related agents & skills
 
-- **`drupalcode-issue-manager`** — GitLab work-item issues on the same host. File the issue there first, then bring the iid here.
+- **`drupalcode-workitem-manager`** — GitLab work-item issues on the same host. File the issue there first, then bring the iid here.
 - **`drupal-issue-manager`** — drupal.org node-queue issues, for projects that have not migrated.
 - **`github-pr-manager`** — the github.com issue and PR lifecycle, including the `webship/patches` and `webship/drupal-patches` patch PRs.
 - **`webship-patches`** / **`webship-drupal-patches`** — the two patch packages themselves (skills and agents of the same names).

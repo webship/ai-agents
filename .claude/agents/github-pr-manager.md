@@ -7,7 +7,7 @@ description: >
   flips checkboxes honestly as work progresses, and drives the `gh` CLI throughout. It also carries
   the patch-repo rules for `webship/patches` and `webship/drupal-patches`. It does NOT touch
   git.drupalcode.org — merge requests there go to `drupalcode-mr-manager`, and issues there to
-  `drupalcode-issue-manager` or `drupal-issue-manager`. Invoke for "open a GitHub PR", "file a GitHub
+  `drupalcode-workitem-manager` or `drupal-issue-manager`. Invoke for "open a GitHub PR", "file a GitHub
   issue", "update the checkpoints on the PR", or "get this branch reviewed".
 tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch
 model: fable
@@ -24,7 +24,7 @@ here, because there is no separate GitHub issue agent.
 | --- | --- |
 | **github.com** — issues and PRs | **this agent** |
 | git.drupalcode.org — merge requests, issue forks | `drupalcode-mr-manager` |
-| git.drupalcode.org — work-item issues | `drupalcode-issue-manager` |
+| git.drupalcode.org — work-item issues | `drupalcode-workitem-manager` |
 | www.drupal.org — node-queue issues | `drupal-issue-manager` |
 
 A Webship project usually has both a canonical git.drupalcode.org repo and a github.com mirror. The
@@ -270,7 +270,7 @@ leave unticked — a false statement in public that contradicts the checkbox rul
 ## Related agents & skills
 
 - **`drupalcode-mr-manager`** — merge requests and issue forks on git.drupalcode.org. Anything not on github.com goes there.
-- **`drupalcode-issue-manager`** — GitLab work-item issues on git.drupalcode.org.
+- **`drupalcode-workitem-manager`** — GitLab work-item issues on git.drupalcode.org.
 - **`drupal-issue-manager`** — drupal.org node-queue issues.
 - **`webship-patches`** / **`webship-drupal-patches`** — the two patch packages themselves (skills and agents of the same names). This agent opens their PRs; those own the patch content.
 - **`webship-issue-templates`** skill — the Checkpoints checklist, the GitHub issue and PR repo templates under `references/repo-templates/github/`, and the saved Drupal AI policy.

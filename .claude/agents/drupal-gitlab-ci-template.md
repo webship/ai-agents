@@ -19,7 +19,7 @@ pipeline as working until it has actually run green.
 - **`drupal-gitlab-ci-local-runner`** — install and drive `gitlab-ci-local`, the green-gate
   procedure, and reading failures honestly.
 - **`drupal-mr-manager`** and **`webship-issue-templates`** — the issue, the MR body, the Checkpoints
-  checklist. Hand the issue and MR bookkeeping to `drupal-issue-manager` or `drupalcode-issue-manager`
+  checklist. Hand the issue and MR bookkeeping to `drupal-issue-manager` or `drupalcode-workitem-manager`
   and `drupalcode-mr-manager`.
 
 ## Capabilities
