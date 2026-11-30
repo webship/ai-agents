@@ -194,7 +194,7 @@ Never commit or push directly to a branch in the canonical repository — not th
 
 Then **ask the maintainer / user to review**. Never merge; never release without explicit approval.
 
-Templates live in the `webship-issue-templates` skill (with saved copies of the Drupal AI policy and commit-types references). Delegate issue creation to `drupal-issue-manager` (drupal.org node queue) or `drupalcode-issue-manager` (GitLab work items), and MR/PR creation to `drupalcode-mr-manager` (git.drupalcode.org) or `github-pr-manager` (github.com), instead of hand-rolling issue/MR bodies.
+Templates live in the `webship-issue-templates` skill (with saved copies of the Drupal AI policy and commit-types references). Delegate issue creation to `drupal-issue-manager` (drupal.org node queue) or `drupalcode-workitem-manager` (GitLab work items), and MR/PR creation to `drupalcode-mr-manager` (git.drupalcode.org) or `github-pr-manager` (github.com), instead of hand-rolling issue/MR bodies.
 
 **On a Closed/Fixed issue: always create a NEW issue, a NEW issue-fork, and a NEW MR — never reuse the old one.** Never fork, commit, or open an MR against an issue that is already Closed/Fixed, and never post a comment on one. Porting a fix to another branch whose source issue is Closed/Fixed → file a fresh issue for the port (reference the original for context) and create a NEW issue-fork + MR from that new issue's page — never reuse or relabel a fork/MR that was created against the old closed issue.
 
@@ -346,7 +346,7 @@ The related agents/skills in this family are aware of each other; use the right 
 - **webship-patches-release** — the release counterpart for `webship/patches`. Agent: `webship-patches-release`.
 - **webship-drupal-patches-release** — cuts and manages `webship/drupal-patches` releases (tagging, GitHub Release, Packagist verify). Agent: `webship-drupal-patches-release`. Delegate any "release webship/drupal-patches" step here.
 
-Templates come from the **webship-issue-templates** skill; route issue creation to `drupal-issue-manager` (drupal.org node queue), `drupalcode-issue-manager` (GitLab work items) or `github-pr-manager` (github.com). Shared rules everywhere: drupal.org commit-type titles (<https://www.drupal.org/node/3586390>), the Checkpoints checklist ending every MR/PR, **"Reviewed by a human"** before **"Code review by maintainers"** (both AI-never-tick), one-issue-one-PR, always link the issue + the MR/PR, and (patches) never-move release tags (semver within the minor).
+Templates come from the **webship-issue-templates** skill; route issue creation to `drupal-issue-manager` (drupal.org node queue), `drupalcode-workitem-manager` (GitLab work items) or `github-pr-manager` (github.com). Shared rules everywhere: drupal.org commit-type titles (<https://www.drupal.org/node/3586390>), the Checkpoints checklist ending every MR/PR, **"Reviewed by a human"** before **"Code review by maintainers"** (both AI-never-tick), one-issue-one-PR, always link the issue + the MR/PR, and (patches) never-move release tags (semver within the minor).
 
 ## Local checkouts
 

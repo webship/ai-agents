@@ -38,7 +38,7 @@ The webship-js agents and skills also read the book in `automated-functional-tes
 
 **Issues, patches & MR/PR lifecycle**
 - `drupal-issue-manager` — issues in a **drupal.org node queue** (HTML bodies, no write API, browser only).
-- `drupalcode-issue-manager` — issues that live as **GitLab work items** on git.drupalcode.org (Markdown,
+- `drupalcode-workitem-manager` — issues that live as **GitLab work items** on git.drupalcode.org (Markdown,
   GitLab REST API), and the five `.gitlab/issue_templates/*.md` a project ships.
 - `drupalcode-mr-manager` — the **git.drupalcode.org** merge-request lifecycle: issue forks, the Commits
   API, the `gitlab-ci-local` green gate, Checkpoints checklist, commit-type titles. Never merges.

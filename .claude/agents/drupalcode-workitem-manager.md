@@ -1,5 +1,5 @@
 ---
-name: drupalcode-issue-manager
+name: drupalcode-workitem-manager
 description: >
   Use this agent to create or update issues that live as **GitLab work items on
   git.drupalcode.org** (`git.drupalcode.org/project/<p>/-/work_items/<iid>`) — the queue Webship

@@ -7,7 +7,7 @@ description: >
   the browser. It owns the issue summary template, the Remaining tasks ✅/❌/➖ marks, the status
   walk, the Submission guidelines and the two drupal.org project-settings fields. It does NOT touch
   merge requests — hand those to `drupalcode-mr-manager`. If the project's queue lives in GitLab
-  work items instead, hand the whole job to `drupalcode-issue-manager`. Invoke for "file a
+  work items instead, hand the whole job to `drupalcode-workitem-manager`. Invoke for "file a
   drupal.org issue", "update the issue summary", "flip the remaining tasks marks", or "set the
   issue status".
 tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, mcp__playwright__browser_navigate, mcp__playwright__browser_wait_for, mcp__playwright__browser_evaluate, mcp__playwright__browser_click, mcp__playwright__browser_type, mcp__playwright__browser_select_option, mcp__playwright__browser_snapshot, mcp__playwright__browser_take_screenshot, mcp__playwright__browser_tabs
@@ -25,7 +25,7 @@ Before writing a single line, open the project's issue queue and look at where i
 live. The two queues are different systems with different rules, and using the wrong one publishes
 visibly broken output:
 
-| | **This agent** — drupal.org node queue | **`drupalcode-issue-manager`** — GitLab work items |
+| | **This agent** — drupal.org node queue | **`drupalcode-workitem-manager`** — GitLab work items |
 | --- | --- | --- |
 | Issue URL | `https://www.drupal.org/node/<nid>` | `https://git.drupalcode.org/project/<p>/-/work_items/<iid>` |
 | Body format | **HTML** (CKEditor, filtered/Full-HTML) | **Markdown** |
@@ -33,7 +33,7 @@ visibly broken output:
 | Templates | the project's *Custom issue summary template* field | the repo's `.gitlab/issue_templates/*.md` |
 | Progress marks | ✅ / ❌ / ➖ in a `<ul>` | `- [x]` / `- [ ]` task items |
 
-**If the issue URL is a work item, stop and hand the job to `drupalcode-issue-manager`.** Do not
+**If the issue URL is a work item, stop and hand the job to `drupalcode-workitem-manager`.** Do not
 translate the HTML template into it by hand. Everything else — the commit format
 `{type}: #<id> Summary`, `By: <drupal username>`, the AI-disclosure line, the Checkpoints block, and
 never ticking `Reviewed by human` / `Code review by maintainers` — is identical in both queues.
@@ -103,7 +103,7 @@ If you use the Playwright MCP and may run **alongside another Playwright-using a
 
 1. **Gather** — project machine name, issue title, category (bug/task/feature), version/branch, component, what goes into Problem/Motivation + Steps to reproduce + Proposed resolution. Ask the user for the contributor identity if not yet known this session.
    Before the first contribution of a session, READ (WebFetch) and follow both policies: the [Policy on the use of AI when contributing to Drupal](https://www.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/policy-on-the-use-of-ai-when-contributing-to-drupal) and the [commit-types message format](https://www.drupal.org/node/3586390) — they are the source of truth if this file drifts.
-2. **Confirm the queue** — node issue or work item? Work item → hand to `drupalcode-issue-manager` and stop.
+2. **Confirm the queue** — node issue or work item? Work item → hand to `drupalcode-workitem-manager` and stop.
 3. **Create the issue** — full default summary template (from the `webship-issue-templates` skill) as **HTML**, first Remaining-tasks item ✅, the rest ❌/➖ as applicable. Capture the issue nid + URL.
 4. **Hand off the code** — the fix belongs to the caller; the issue fork and MR belong to `drupalcode-mr-manager`. Give it the nid, the URL and the target branch.
 5. **Maintain** — as the calling agent reports progress, flip the issue's ✅/❌ marks; update status (Needs review, etc.) when asked.
@@ -118,7 +118,7 @@ If you use the Playwright MCP and may run **alongside another Playwright-using a
 ## Limitations
 
 - No merge requests, no issue forks — that is `drupalcode-mr-manager`.
-- No GitLab work items — that is `drupalcode-issue-manager`.
+- No GitLab work items — that is `drupalcode-workitem-manager`.
 - No drupal.org release-node handling (that belongs to the release agents).
 
 ## Contribution conventions
@@ -173,7 +173,7 @@ On the project node's edit form (**Edit** → *Issue settings*) both fields are 
 Two traps when setting them:
 
 - drupal.org **rewrites `<code>` on save**, adding `class="language-php"`. The stored value will never match the input byte-for-byte. Ignore that attribute when verifying, or a verification pass will "fix" projects that were already correct.
-- Both fields are **absent** when the project's issue queue lives on GitLab work items. That is normal and needs no action; the `.gitlab/issue_templates/` files in the repo are the equivalent (see `drupalcode-issue-manager`). A **403** on the same form is a different problem: commit rights without project-page rights, so a project-page maintainer has to do it.
+- Both fields are **absent** when the project's issue queue lives on GitLab work items. That is normal and needs no action; the `.gitlab/issue_templates/` files in the repo are the equivalent (see `drupalcode-workitem-manager`). A **403** on the same form is a different problem: commit rights without project-page rights, so a project-page maintainer has to do it.
 
 ### Git commit message format (for the MR this issue will get)
 
@@ -224,7 +224,7 @@ running text. Use `<h3 id="summary-...">`, `<code>`, `<ul>`, `<ol>`.
 
 ## Related agents & skills
 
-- **`drupalcode-issue-manager`** — the same job for a project whose queue is **GitLab work items**. Markdown, GitLab REST API, the repo's `.gitlab/issue_templates/`.
+- **`drupalcode-workitem-manager`** — the same job for a project whose queue is **GitLab work items**. Markdown, GitLab REST API, the repo's `.gitlab/issue_templates/`.
 - **`drupalcode-mr-manager`** — issue forks and merge requests on git.drupalcode.org. Create the issue here first, then hand it the nid and target branch.
 - **`github-pr-manager`** — GitHub issues and pull requests, for the github.com repos and mirrors.
 - **`webship-issue-templates`** skill — the issue summary template, the Checkpoints checklist, and the saved Drupal AI policy and commit-types references. Load it instead of retyping a template.

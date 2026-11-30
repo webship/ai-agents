@@ -69,7 +69,7 @@ needs a prior go. Ask (by voice when possible) when a release looks ready.
   fix the variable rather than releasing around it.
 - **Issue queue:** confirm at release time whether this project's issues live as
   drupal.org node issues or git.drupalcode.org work items — open a real issue URL and
-  look, rather than assuming. Use `drupal-issue-manager` or `drupalcode-issue-manager`
+  look, rather than assuming. Use `drupal-issue-manager` or `drupalcode-workitem-manager`
   accordingly for the close cycle below.
 
 ## Hard rules
