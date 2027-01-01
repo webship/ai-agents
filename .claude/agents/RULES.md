@@ -143,6 +143,8 @@ failures. Read it before you write.
   `~/.claude/automated-functional-testing-recipes/`, then `automated-functional-testing-recipes/`
   in a checkout of https://github.com/webship/ai-agents. Copy that folder next to the agents when
   you install them outside a checkout.
+- **Or the skill.** The webship-js Claude Code plugin ships the book as the
+  `automated-functional-testing-recipes` skill, an index that says which chapter to read.
 - **How.** One Markdown file per chapter, named by its subject; read the chapter that matches the task, not
   the single complete file (`Automated-Functional-Testing-Recipes-v1.0.86-complete.md`).
 - **Which wins.** The installed webship-js package and step packs are the source of truth for step
