@@ -134,19 +134,18 @@ site-template agents point here instead of repeating them.
 
 ## Automated functional testing: the book
 
-The book *Automated Functional Testing Recipes* (v1.0.86) is the knowledge base of every agent and
+The book *Automated Functional Testing Recipes* is the knowledge base of every agent and
 skill in this collection whenever the work touches automated functional testing: writing or
 changing a Gherkin feature or a step definition, choosing a step, running a suite, reading its
 failures. Read it before you write.
 
-- **Where.** `.claude/automated-functional-testing-recipes/` in the project, then
-  `~/.claude/automated-functional-testing-recipes/`, then `automated-functional-testing-recipes/`
-  in a checkout of https://github.com/webship/ai-agents. Copy that folder next to the agents when
-  you install them outside a checkout.
-- **Or the skill.** The webship-js Claude Code plugin ships the book as the
-  `automated-functional-testing-recipes` skill, an index that says which chapter to read.
-- **How.** One Markdown file per chapter, named by its subject; read the chapter that matches the task, not
-  the single complete file (`Automated-Functional-Testing-Recipes-v1.0.86-complete.md`).
+- **The skill.** The webship-js Claude Code plugin ships the book's index as the
+  `automated-functional-testing-recipes` skill: every recipe by number, and which chapter to read.
+  Install it with `claude plugin marketplace add webship/webship-js-claude-plugin`, then
+  `claude plugin install webship-js@webship`.
+- **The chapters.** Read the chapter that matches the task, on demand, from the book's public repository:
+  `https://raw.githubusercontent.com/webship/automated-functional-testing-recipes/1.1.x/chapters/<chapter>.md`,
+  or online at https://webship.co/docs/books/automated-functional-testing-recipes.
 - **Which wins.** The installed webship-js package and step packs are the source of truth for step
   phrasing and defaults. When the book and the installed source differ, follow the source and say so.
 

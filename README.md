@@ -157,21 +157,15 @@ products, profiles, projects, recipes, sandboxes, skills, test, themes.
 ## The book
 
 The knowledge base of the webship-js agents and skills is the book *Automated Functional Testing
-Recipes* (v1.0.86): 51 chapters and 4 appendices on BDD with webship-js, from Gherkin and the first
-real test suite through forms, waits, modals, tables, authentication and API testing, to custom step
-definitions, the complete step definition reference, web-first assertions, debugging, CI, and patterns
-vs antipatterns.
+Recipes*: BDD with webship-js, from Gherkin and the first real test suite through forms, waits, modals,
+tables, authentication and API testing, to custom step definitions, the step definition reference,
+web-first assertions, debugging, CI, and patterns vs antipatterns.
 
-Its Markdown sources live in [`automated-functional-testing-recipes/`](automated-functional-testing-recipes/): `automated-functional-testing-recipes/README.md` says what the folder holds; there is one file per
-chapter and appendix, and the whole book in one file,
-`automated-functional-testing-recipes/Automated-Functional-Testing-Recipes-v1.0.86-complete.md`. The files are copied as published and
-are not edited here.
-
-The webship-js agents and skills load the book through the `automated-functional-testing-recipes`
-skill of the webship-js Claude Code plugin (see [Testing](#agents)). The folder here keeps the Markdown
-sources for reading, and for agents that look for the book in the project's
-`.claude/automated-functional-testing-recipes/`, then in `~/.claude/automated-functional-testing-recipes/`,
-then in `automated-functional-testing-recipes/` of a checkout of this repository.
+- The book has its own repository: https://github.com/webship/automated-functional-testing-recipes
+  (read online at https://webship.co/docs/books/automated-functional-testing-recipes).
+- The webship-js agents and skills load it through the `automated-functional-testing-recipes` skill of
+  the webship-js Claude Code plugin (see [Testing](#agents)): an index of every recipe, with each
+  chapter read on demand from the book's repository.
 
 ## Notes
 
