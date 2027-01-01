@@ -13,6 +13,34 @@ argument-hint: "[category or words]"
 
 Answer with the exact phrase (one real example), what it does in one line, and the file it comes from. If no step exists, say so and suggest the nearest built-in step or a custom step (the **automated-functional-testing** skill, `references/steps-and-packs.md`).
 
+## Which file holds which step
+
+Click and press steps are in **action**, not in a "click" file. Look here first:
+
+| To... | File |
+| --- | --- |
+| click a link or button, press a button, follow a link, attach a file, act in a table row | `action` |
+| fill in fields, select from a list, check or uncheck, pick a radio button | `form` |
+| check a field's state (empty, required, invalid), colour, date, WYSIWYG and multi-value fields | `field` |
+| hover, move the pointer, double-click, drag | `input` |
+| press keys | `keyboard` |
+| see or not see text, an element, text in an element or a row | `assertion` |
+| auto-waiting checks: visible, hidden, count, text, value, attribute, class, enabled | `web-first` |
+| element order, position in the viewport, attributes that exist | `element` |
+| links and their targets | `link` |
+| wait for an element, a text, a URL, the page, AJAX | `wait` |
+| open pages, go back and forward, reload, the homepage | `navigation` |
+| the current path and URL parameters | `path` |
+| HTML modals; browser alerts, confirms and prompts | `modal`; `dialog` |
+| iframes; table rows and columns | `iframe`; `table` |
+| API and REST calls; response status and headers | `api`, `rest`; `response` |
+| mock or block network requests, go offline | `network` |
+| cookies, local and session storage, saved logins | `cookie`, `storage`, `auth` |
+| accessibility checks | `a11y` |
+| screenshots, video, viewport sizes, scrolling | `screenshot`, `video`, `responsive`, `scroll` |
+| named selectors and spatial checks (above, below, inside) | `selectors` |
+| frozen time, JavaScript errors, XML, YAML, downloads, meta tags, printing for debug | `clock`, `javascript`, `xml`, `yaml`, `file-download`, `metatag`, `debug` |
+
 Common ones:
 
 ```gherkin
