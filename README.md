@@ -5,8 +5,10 @@ releasing the [Webship](https://www.drupal.org/project/webship) Drupal distribut
 
 Drop the `.claude/` folder into a project (or merge into `~/.claude/`) to make these agents and skills
 available to Claude Code.
-The webship-js agents and skills also read the book in `automated-functional-testing-recipes/` (see [The book](#the-book)); copy it to
-`<project>/.claude/automated-functional-testing-recipes/` or `~/.claude/automated-functional-testing-recipes/` next to them.
+The webship-js agents and skills load their knowledge skills, the book among them, from the
+[webship-js Claude Code plugin](https://github.com/webship/webship-js-claude-plugin): install it with
+`claude plugin marketplace add webship/webship-js-claude-plugin` then `claude plugin install webship-js@webship`
+(see [The book](#the-book)).
 
 ## Layout
 
@@ -58,11 +60,30 @@ The webship-js agents and skills also read the book in `automated-functional-tes
   split into parallel jobs to stay under the runners' 30-minute limit. Works for any Drupal project.
 
 **Testing**
-- `agent-webship-js` — automated browser testing with [webship-js](https://www.npmjs.com/package/webship-js)
-  (Playwright + Cucumber-js): scaffold, author `.feature` files, run, and report.
-- `webship-ai-agent` — webship-js BDD authoring / running / fixing loop.
+- `agent-webship-js` — the expert in automated functional testing with
+  [webship-js](https://www.npmjs.com/package/webship-js) (Playwright + Cucumber.js): sets up a project,
+  writes `.feature` files with real webship-js phrases, runs the suite, fixes what is wrong, and reports.
+- `webship-ai-agent` — the same workflow under its older name: write, run and fix webship-js scenarios.
+- `webship-js-step-author` — writes and reviews custom step definitions and `@webship-js/*-steps` packs
+  with the webship-js helpers, waits from configuration and friendly failures.
+- `webship-js-debugger` — sorts red and flaky runs into product bug, test bug, undefined step,
+  environment or flaky, fixes test-side causes without adding waits, and writes up product bugs.
+- `webship-js-release-gate` — decides go or hold for a release from its functional test results and the
+  release gates of *The Art of Releasing*.
 
-  Both agents, and the `webship-js-*` skills below, read the book in `automated-functional-testing-recipes/` as their knowledge base. Every other agent and skill reads it too whenever the work touches automated functional testing (`RULES.md`, "Automated functional testing: the book").
+  These agents and the `webship-js-*` skills below are the same as in the
+  [webship-js Claude Code plugin](https://github.com/webship/webship-js-claude-plugin). They load the
+  plugin's knowledge skills (`webship-js-docs`, `webship-js-step-packs`,
+  `automated-functional-testing-recipes`, `the-art-of-releasing`), which are generated and not kept in
+  this repository. Install the plugin to get them:
+
+  ```
+  claude plugin marketplace add webship/webship-js-claude-plugin
+  claude plugin install webship-js@webship
+  ```
+
+  Every other agent and skill reads the book too whenever the work touches automated functional testing
+  (`RULES.md`, "Automated functional testing: the book").
 
 **Site templates**
 - `drupal-site-template-creator` — scaffold a new Drupal recipe-based site template end to end: repo,
@@ -117,9 +138,13 @@ products, profiles, projects, recipes, sandboxes, skills, test, themes.
   the Drupal AI policy and commit-types reference).
 - `drupal-mr-manager` — the MR/PR lifecycle conventions shared by `github-pr-manager` and
   `drupalcode-mr-manager` (description shape, Checkpoints last, commit-type titles).
-- `webship-js-init`, `webship-js-create`, `webship-js-run`, `webship-js-audit`, `webship-js-steps` —
-  the webship-js BDD testing skills (scaffold a suite, author scenarios, run it, audit results, and manage
-  step definitions).
+- `webship-js-init`, `webship-js-create`, `webship-js-run`, `webship-js-debug`, `webship-js-audit`,
+  `webship-js-steps`, `webship-js-custom-step` — the webship-js testing skills: set up a project, write
+  features, run and report, debug a red run, review features and steps, look up step phrases, and write a
+  custom step.
+- `automated-functional-testing` — expert guidance for functional and acceptance testing with Cucumber.js
+  and Playwright, with one reference file per topic (Gherkin, waits, selectors, steps and packs,
+  debugging, CI, accessibility and API checks, release gates).
 - `drupal-gitlab-ci-templates` — the `drupal/gitlab_templates` include, jobs, variables and variants,
   custom browser-test jobs, and the runner time limit with `parallel:` jobs.
 - `drupal-gitlab-ci-local-runner` — run the pipeline locally with `gitlab-ci-local` and hold a green
@@ -142,12 +167,11 @@ chapter and appendix, and the whole book in one file,
 `automated-functional-testing-recipes/Automated-Functional-Testing-Recipes-v1.0.86-complete.md`. The files are copied as published and
 are not edited here.
 
-`agent-webship-js`, `webship-ai-agent` and the `webship-js-init`, `webship-js-create`,
-`webship-js-run`, `webship-js-audit` and `webship-js-steps` skills read
-the chapter that matches the task (one file per chapter, named by its subject) before writing scenarios or step definitions. They look for the book
-in the project's `.claude/automated-functional-testing-recipes/`, then in `~/.claude/automated-functional-testing-recipes/`, then in `automated-functional-testing-recipes/` of a
-checkout of this repository, so copy `automated-functional-testing-recipes/` next to the agents when you install them outside a
-checkout.
+The webship-js agents and skills load the book through the `automated-functional-testing-recipes`
+skill of the webship-js Claude Code plugin (see [Testing](#agents)). The folder here keeps the Markdown
+sources for reading, and for agents that look for the book in the project's
+`.claude/automated-functional-testing-recipes/`, then in `~/.claude/automated-functional-testing-recipes/`,
+then in `automated-functional-testing-recipes/` of a checkout of this repository.
 
 ## Notes
 
