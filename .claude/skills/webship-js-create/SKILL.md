@@ -31,3 +31,7 @@ argument-hint: "[page path or flow]"
 1. `npx cucumber-js --dry-run` (no undefined or ambiguous steps), or `webshipjs_run_tests` with `feature`.
 2. On a failure, read the failure page and screenshot the run lists, then triage: test bug or product bug (`references/debugging-and-triage.md`). Fix the feature only when the test is wrong.
 3. Finish with the scenario green twice in a row, and report: the files written, the scenarios, the result, and any product bugs found.
+
+## Output
+
+The feature in a ```gherkin block, then one line: `Recipes followed: <numbers>` (for example 45, 59-62, 239).

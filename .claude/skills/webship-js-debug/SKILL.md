@@ -23,3 +23,5 @@ Follow the **automated-functional-testing** skill, `references/debugging-and-tri
 5. **Prove**: the scenario green twice, then its tier. Never weaken an assertion to make it pass.
 
 Report one block per failure: scenario, kind, evidence, action, result, and the recipe that applied.
+
+End with `Recipes: <numbers>` (for example 192, 199, 204, 654).
