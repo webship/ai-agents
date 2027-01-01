@@ -40,6 +40,8 @@ Then(/^(?:I |we )*(?:should see )?the cart badge (?:should )?(not )?show (\d+)$/
 });
 ```
 
+To change a step you added before, call `webshipjs_create_custom_step` with `mode: "replace"`, `match` (a phrase the step handles) and the new `step_code`; `mode: "remove"` deletes it. Never append a second copy of a step.
+
 Check the exports and their signatures in the installed webship-js (`docs-17-helpers-for-step-packs.md`) before you use them.
 
 ## Rules
